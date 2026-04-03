@@ -1,0 +1,9 @@
+# Deny direct access to PHP files in uploads
+<FilesMatch "\.php$">
+    Deny from all
+</FilesMatch>
+
+# Deny all file access except PDF
+<FilesMatch "^(?!.*\.pdf$).*$">
+    Deny from all
+</FilesMatch>

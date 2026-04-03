@@ -1,9 +1,24 @@
 <?php
 require_once '../includes/db.php';
 require_once '../includes/auth.php';
+require_once 'includes/admin_header.php';
 requireAdminLogin();
 
 $pdo = getDB();
+
+// CSV Export
+if (isset($_GET['export']) && $_GET['export'] === 'csv') {
+    header('Content-Type: text/csv');
+    header('Content-Disposition: attachment; filename="admissions_' . date('Ymd') . '.csv"');
+    $out = fopen('php://output', 'w');
+    fputcsv($out, ['ID','Student Name','Age','Parent Name','Contact','Location','Preferred Center','Status','Date']);
+    $all = $pdo->query("SELECT * FROM admissions ORDER BY created_at DESC")->fetchAll();
+    foreach ($all as $r) {
+        fputcsv($out, [$r['id'],$r['student_name'],$r['age'],$r['parent_name'],$r['contact'],$r['location'],$r['preferred_center'],$r['status'],$r['created_at']]);
+    }
+    fclose($out);
+    exit;
+}
 
 // Handle status update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
@@ -57,6 +72,7 @@ require_once 'includes/admin_header.php';
 <!-- Alerts -->
 <?php if (isset($_GET['updated'])): ?><div class="alert alert-success"><i class="fas fa-check-circle"></i> Status updated successfully.</div><?php endif; ?>
 <?php if (isset($_GET['deleted'])): ?><div class="alert alert-error"><i class="fas fa-trash"></i> Application deleted.</div><?php endif; ?>
+
 
 <!-- Filters -->
 <div class="data-card" style="margin-bottom:20px;padding:18px 22px">
@@ -156,20 +172,6 @@ require_once 'includes/admin_header.php';
   <?php endif; ?>
 </div>
 
-<?php
-// CSV Export
-if (isset($_GET['export']) && $_GET['export'] === 'csv') {
-    header('Content-Type: text/csv');
-    header('Content-Disposition: attachment; filename="admissions_' . date('Ymd') . '.csv"');
-    $out = fopen('php://output', 'w');
-    fputcsv($out, ['ID','Student Name','Age','Parent Name','Contact','Location','Preferred Center','Status','Date']);
-    $all = $pdo->query("SELECT * FROM admissions ORDER BY created_at DESC")->fetchAll();
-    foreach ($all as $r) {
-        fputcsv($out, [$r['id'],$r['student_name'],$r['age'],$r['parent_name'],$r['contact'],$r['location'],$r['preferred_center'],$r['status'],$r['created_at']]);
-    }
-    fclose($out);
-    exit;
-}
-?>
+
 
 <?php require_once 'includes/admin_footer.php'; ?>

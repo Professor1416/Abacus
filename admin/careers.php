@@ -70,7 +70,7 @@ require_once 'includes/admin_header.php';
           <td><?= htmlspecialchars($row['qualification']) ?></td>
           <td><?= htmlspecialchars($row['experience']) ?></td>
           <td>
-            <a href="../../<?= htmlspecialchars($row['resume_path']) ?>" target="_blank"
+            <a href="../<?= htmlspecialchars($row['resume_path']) ?>" target="_blank"
                class="btn btn-sm" style="background:var(--blue-50);color:var(--blue-700)">
               <i class="fas fa-file-pdf"></i> View PDF
             </a>

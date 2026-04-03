@@ -7,7 +7,7 @@ define('DB_PASS', '');             // Change to your DB password
 define('DB_CHARSET', 'utf8mb4');
 
 // Admin Email
-define('ADMIN_EMAIL', 'admin@institute.com');  // Change to your admin email
+define('ADMIN_EMAIL', 'prashantdasnur11@gmail.com');  // Change to your admin email
 define('SITE_NAME', 'Abacus Excellence Institute');
 define('SITE_URL', 'http://localhost/abacus');      // Change to your domain
 

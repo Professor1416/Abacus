@@ -68,6 +68,7 @@
 
     <div class="footer-bottom">
       <div>© <?= date('Y') ?> <?= SITE_NAME ?>. All rights reserved.</div>
+      <h5>Designed & Developed By <a href="#">Prshant Dasnur</a></h5>
       <div>
         <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
         <a href="#">Terms of Use</a> &nbsp;·&nbsp;

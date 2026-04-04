@@ -1,0 +1,25 @@
+# Block everything except PDF files from being served
+Options -Indexes -ExecCGI
+
+# Block PHP execution in this folder
+<FilesMatch "\.php$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Allow only PDF files
+<FilesMatch "\.pdf$">
+    Order Deny,Allow
+    Allow from all
+</FilesMatch>
+
+# Deny everything else
+<FilesMatch "^(?!.*\.pdf$).*$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Force PDFs to download rather than open in browser
+<FilesMatch "\.pdf$">
+    Header set Content-Disposition "attachment"
+</FilesMatch>

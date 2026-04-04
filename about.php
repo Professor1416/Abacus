@@ -125,7 +125,7 @@ require_once 'includes/header.php';
       <p class="cta-sub">Enroll your child today and join 5,000+ families who have trusted us with their most precious investment.</p>
       <div class="cta-actions">
         <a href="admission.php" class="btn btn-white btn-lg"><i class="fas fa-graduation-cap"></i> Apply Now</a>
-        <a href="contact.php" class="btn btn-outline-white btn-lg"><i class="fas fa-phone"></i> Talk to Us</a>
+        <a href="tel:+919876543210" class="btn btn-outline-white btn-lg"><i class="fas fa-phone"></i> Talk to Us</a>
       </div>
     </div>
   </div>

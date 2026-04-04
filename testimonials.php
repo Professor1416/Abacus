@@ -70,7 +70,7 @@ require_once 'includes/header.php';
       <p class="cta-sub">Join thousands of families who have trusted us with their child's mathematical journey.</p>
       <div class="cta-actions">
         <a href="admission.php" class="btn btn-white btn-lg"><i class="fas fa-graduation-cap"></i> Enroll Today</a>
-        <a href="contact.php" class="btn btn-outline-white btn-lg"><i class="fas fa-phone"></i> Ask a Question</a>
+        <a href="tel:+919876543210" class="btn btn-outline-white btn-lg"><i class="fas fa-phone"></i> Ask a Question</a>
       </div>
     </div>
   </div>

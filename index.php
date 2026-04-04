@@ -285,7 +285,7 @@ require_once 'includes/header.php';
         <a href="admission.php" class="btn btn-white btn-lg">
           <i class="fas fa-graduation-cap"></i> Apply for Admission
         </a>
-        <a href="contact.php" class="btn btn-outline-white btn-lg">
+        <a href="tel:+919876543210" class="btn btn-outline-white btn-lg">
           <i class="fas fa-phone"></i> Call Us Now
         </a>
       </div>
